@@ -133,7 +133,7 @@ Apart from the format, the function can take 0, 1 up to n extra arguments. The f
 
 ### Constraints
 
-The extra arguments can only be integers (`%ld %lu`), chars (`%c`) and strings(`%s`).
+The extra arguments can only be unsigned integers (`%lu`), chars (`%c`) and strings(`%s`).
 
 ## Task 4 - The Langford Sequence (?p)
 

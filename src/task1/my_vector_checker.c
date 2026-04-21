@@ -75,6 +75,7 @@ void run_test(const char *test_name) {
 int main(int argc, char **argv) {
 	if (argc != 2) {
 		fprintf(stderr, "Usage: .%s <test_nr>\n", argv[0]);
+		return 1;
 	}
 
 	int test_no = atoi(argv[1]);
