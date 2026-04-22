@@ -8,7 +8,7 @@ void run_test1() {
 	char string1[] = "Alex";
 	char char1 = 'x';
 	long int1 = 67;
-	printf(format, string1, char1, int1);
+	my_printf(format, string1, char1, int1);
 }
 
 void run_test2() {
@@ -18,7 +18,7 @@ void run_test2() {
 	char char1 = '~';
 	char string1[] = "YEAH";
 	char char2 = 'p';
-	printf(format, int1, int2, char1, string1, char2);
+	my_printf(format, int1, int2, char1, string1, char2);
 }
 
 void run_test3() {
@@ -28,7 +28,7 @@ void run_test3() {
 	char char1 = '-';
 	char string2[] = "Barca";
 	long int2 = 5;
-	printf(format, string1, int1, char1, string2, int2);
+	my_printf(format, string1, int1, char1, string2, int2);
 }
 
 void run_test4() {
@@ -39,7 +39,7 @@ void run_test4() {
 	int int2 = 2;
 	char char3 = 'C';
 	int int3 = 3;
-	printf(format, char1, int1, char2, int2, char3, int3);
+	my_printf(format, char1, int1, char2, int2, char3, int3);
 }
 
 void run_test5() {
@@ -63,7 +63,7 @@ void run_test5() {
 	char char2 = '2';
 	char char3 = '1';
 	char char4 = '0';
-	printf(format, int1, int2, int3, int4, int5, int6, int7, int8, int9,
+	my_printf(format, int1, int2, int3, int4, int5, int6, int7, int8, int9,
 		string1, string2, string3, string4, string5, string6,
 		char1, char2, char3, char4);
 }
