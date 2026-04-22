@@ -25,11 +25,14 @@ void run_test(const char *test_name) {
 
 	int init_cap;
 	fscanf(in, "%d", &init_cap);
+
 	struct vector *v = new_vector(init_cap);
+
 	char op[10];
+
 	while (1) {
 		fscanf(in, "%s", op);
-		printf("Operation: %s\n", op);
+
 		if (strcmp(op, "set") == 0) {
 			int elem, pos;
 			fscanf(in, "%d%d", &elem, &pos);
