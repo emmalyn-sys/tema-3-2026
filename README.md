@@ -51,7 +51,7 @@ void print_vector(struct vector *vec);
 void free_vector(struct vector **vec);
 ```
 
-The vector structure is composed of a pointer to a dynamically allocated array, the length of the array, and it's capacity. The function have the following behaviour:
+The vector structure is composed of a pointer to a dynamically allocated array, the length of the array, and it's capacity. The functions have the following behaviour:
 
 `new_vector`: Allocates a vector on the heap and returns it's address.
 
@@ -83,21 +83,21 @@ The error prone functions (`set_element`, `get_element` and `pop_element`) need 
 ``` c
 v = new_vector(2) // returns v -> {([][]), 0, 2}
 print_vector(v); // prints "{([][]), 0, 2}"
-get_element(v, 1) // prints "There is a garbage value at vector position 1"
-set_element(v, 0, 1) // prints "There is a garbage value at vector position 1"
-pop_element(v) // prints "The vector is empty"
-push_element(v, 1) // 0
+get_element(v, 1) // returns -1, prints "There is a garbage value at vector position 1"
+set_element(v, 0, 1) // returns -1, prints "There is a garbage value at vector position 1"
+pop_element(v) // returns -1, prints "The vector is empty"
+push_element(v, 1) // returns 0
 print_vector(v) // prints "{([1][]), 1, 2}"
-push_element(v, 2) // 1
+push_element(v, 2) // retuns 1
 print_vector(v) // prints "v -> {([1][2]), 2, 2}"
-push_element(v, 3) // 2
+push_element(v, 3) // returns 2
 print_vector(v) // prints "v -> {([1][2][3][]), 3, 4}"
-set_element(v, 1, 1) // 1
+set_element(v, 1, 1) // returns 1
 print_vector(v) // prints "v -> {([1][1][3][]), 3, 4}"
-get_element(v, 2) // 3
-pop_element(v) // 3
+get_element(v, 2) // returns 3
+pop_element(v) // returns 3
 print_vector(v) // prints "v -> {([1][1]), 2, 2}"
-get_element(v, 2) // prints "The vector does not have position 2"
+get_element(v, 2) // returns -1, prints "The vector does not have position 2"
 free_vector(&v) // frees the vector and sets it as NULL
 ```
 
@@ -160,14 +160,12 @@ The function takes two arguments, the first one is the sequence itself, and the 
 Now that you can check if a sequence is a Langford sequence, you will need to implement a function that generates them:
 
 ```c
-int **generate_langford_sequences(int k, int *num_seq);
+int *generate_langford_sequences(int k, int *len);
 ```
 
-The function takes two arguments. The first one is the number of elements, and the second one will be a pointer to an integer that you have to set as the number of generated sequences. The function returns all the sequences that can be generated.
+The function takes two argument. That first argument is the order of the sequence, and the second argument is a pointer to an integer, which you need to set as the length of the generated sequence (it will be 2 * k if a sequence can be generated, or 0 otherwise). The function will return a langford sequence of order k. If there are multiple langford sequences generated, return the one that is bigger lexicographically (3 2 1 > 3 1 2).
 
 ### Constraints
-
-All the arrays will be dynamically allocated.
 
 ## Checker
 
