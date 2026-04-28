@@ -5,7 +5,7 @@ ASM = nasm
 
 CFLAGS = -Wall -g -Wpointer-arith
 ASMFLAGS = -f elf64 -g
-LDFLAGS =
+LDFLAGS = -no-pie
 
 TARGET_EXEC = langford_checker
 

@@ -84,9 +84,12 @@ int main(int argc, char **argv) {
 	int test_no = atoi(argv[1]);
 	char test_name[100];
 
-	snprintf(test_name, 100, "input/my_vector%d.in", test_no);
-
-	run_test(test_name);
+	if (test_no < 6) {
+		snprintf(test_name, 100, "input/my_vector%d.in", test_no);
+		run_test(test_name);
+	} else {
+		fprintf(stderr, "Unknown test\n");
+	}
 
 	return 0;
 }

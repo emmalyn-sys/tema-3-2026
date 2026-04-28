@@ -1,18 +1,14 @@
-2
+1
+push 10
+push 20
 print
-get 1
-set 0 1
+push 30
+print
 pop
-push 1
-print
-push 2
-print
-push 3
-print
-set 1 1
-print
-get 2
 pop
 print
-get 2
+pop
+print
+pop
+print
 free

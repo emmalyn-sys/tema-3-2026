@@ -74,13 +74,17 @@ The error prone functions (`set_element`, `get_element` and `pop_element`) need 
 
 -1 will not be introduced, it is reserved for errors.
 
+The capacity should never go below 1, even if the array is empty.
+
+Pop should only halve the array if it removes an element.
+
 ### Examples
 
 ``` c
 v = new_vector(2) // returns v -> {([][]), 0, 2}
-print_vector(v); // prints "{([][]), 0, 2}"
-get_element(v, 1) // returns -1, prints "The length is smaller than 1"
-set_element(v, 0, 1) // returns -1, prints "The length is smaller than 1"
+print_vector(v); // prints "v -> {([][]), 0, 2}"
+get_element(v, 1) // returns -1, prints "Error: len <= 1"
+set_element(v, 0, 1) // returns -1, prints "Error: len <= 1"
 pop_element(v) // returns -1, prints "The vector is empty"
 push_element(v, 1) // returns 0
 print_vector(v) // prints "{([1][]), 1, 2}"
@@ -93,7 +97,7 @@ print_vector(v) // prints "v -> {([1][1][3][]), 3, 4}"
 get_element(v, 2) // returns 3
 pop_element(v) // returns 3
 print_vector(v) // prints "v -> {([1][1]), 2, 2}"
-get_element(v, 2) // returns -1, prints "The length is smaller than 2"
+get_element(v, 2) // returns -1, prints "Error: len <= 2"
 free_vector(&v) // frees the vector and sets it as NULL
 ```
 
@@ -265,9 +269,57 @@ OTP story
 
 ### Problem Statement
 
+You will need to implement the following functions: `ave`, `switch_cases`, `heavy` and `flat_matrix`.
 
+### Subtask 1 - Ave
 
-### Constraints
+The first function is:
+
+```c
+void ave(char *src, char *dest, int n);
+```
+
+The function will parse the source string and it will change every character using this formula: `(c - 'A' + n) mod 31 + 'A'`, where 'A' is the ASCII code for 'A'.
+
+The result is saved in the destination string, which is already alocated.
+
+### Subtask 2 - Switch Cases
+
+The second function is:
+
+```c
+void switch_cases(char *src, char *dest);
+```
+
+The function will parse the source string and it will change the capitalization of all letters.
+
+The result is saved in the destination string, which is already alocated.
+
+### Subtask 3 - Heavy
+
+The third function is:
+
+```c
+void heavy(int number);
+```
+
+The function will check if the number given is heavy or not.
+
+A number is heavy if the MSB (most semnificant bit) is set and the resulting number made from concatenating the 3rd and 4th byte of that number is bigger than 255.
+
+If the number is heavy, print "The number is heavy" to stdout, and print "The number is not heavy" to stdout otherwise.
+
+### Subtask 4 - Flat Matrix
+
+The last function is:
+
+```c
+void flat_matrix(int *mat, int n);
+```
+
+Mat is a flattened n * n matrix, where the element which was originally at [i][j] is now saved at [i * n + j].
+
+The function will print to stdout the biggest number from each column, separated by a new-line.
 
 ## Checker
 

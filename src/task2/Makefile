@@ -5,9 +5,9 @@ ASM = nasm
 
 CFLAGS = -Wall -g -Wpointer-arith
 ASMFLAGS = -f elf64 -g
-LDFLAGS =
+LDFLAGS = -no-pie
 
-TARGET_EXEC = my_printf_checker
+TARGET_EXEC = reverse_polish_notation_checker
 
 C_SRCS = $(wildcard *.c)
 ASM_SRCS = $(wildcard *.asm)
