@@ -53,11 +53,11 @@ void free_vector(struct vector **vec);
 
 The vector structure is composed of a pointer to a dynamically allocated array, the length of the array, and it's capacity. The functions have the following behaviour:
 
-`new_vector`: Allocates a vector on the heap and returns it's address.
+`new_vector`: Allocates a vector on the heap, sets the fields and returns it's address.
 
-`set_element`: Sets the element elem at position pos, if the position is valid. Returns the position if the position is valid, or -1 otherwise.
+`set_element`: Sets the element elem at position pos, if the position is smaller then the length of the array. Returns the position if the position is valid, or -1 otherwise.
 
-`get_element`: Returns the element at position pos, if it exists, or -1 otherwise.
+`get_element`: Returns the element at position pos, if the position is smaller that the length of the array, or -1 otherwise.
 
 `push_element`: Inserts the element elem at the end of the array, and doubles the array capacity if necessary. Returns the position where the element was inserted.
 
@@ -70,10 +70,6 @@ The vector structure is composed of a pointer to a dynamically allocated array, 
 
 ### Constraints
 
-`get_element` should not return garbage values.
-
-`set_element` cannot be used on a position if it holds a garbage value.
-
 The error prone functions (`set_element`, `get_element` and `pop_element`) need to print to stdout their errors.
 
 -1 will not be introduced, it is reserved for errors.
@@ -83,8 +79,8 @@ The error prone functions (`set_element`, `get_element` and `pop_element`) need 
 ``` c
 v = new_vector(2) // returns v -> {([][]), 0, 2}
 print_vector(v); // prints "{([][]), 0, 2}"
-get_element(v, 1) // returns -1, prints "There is a garbage value at vector position 1"
-set_element(v, 0, 1) // returns -1, prints "There is a garbage value at vector position 1"
+get_element(v, 1) // returns -1, prints "The length is smaller than 1"
+set_element(v, 0, 1) // returns -1, prints "The length is smaller than 1"
 pop_element(v) // returns -1, prints "The vector is empty"
 push_element(v, 1) // returns 0
 print_vector(v) // prints "{([1][]), 1, 2}"
@@ -97,7 +93,7 @@ print_vector(v) // prints "v -> {([1][1][3][]), 3, 4}"
 get_element(v, 2) // returns 3
 pop_element(v) // returns 3
 print_vector(v) // prints "v -> {([1][1]), 2, 2}"
-get_element(v, 2) // returns -1, prints "The vector does not have position 2"
+get_element(v, 2) // returns -1, prints "The length is smaller than 2"
 free_vector(&v) // frees the vector and sets it as NULL
 ```
 
@@ -109,11 +105,77 @@ Poland, duuuh.
 
 ### Problem Statement
 
-Task 2 statement.
+You have to implement a program that evaluates mathematical expressions written in Reverse Polish Notation (RPN), also known as postfix notation. In RPN, operators follow their operands. For example, to add 3 and 4, you would write 3 4 + rather than the standard 3 + 4.
+
+To evaluate these expressions efficiently, you will need to use the built in stack.
+
+Your program must read the input from the standard input (stdin). The input will consist of numbers and operators read as strings, with each element separated by a newline character (\n). Whenever you read a number, you convert it to a 64-bit integer and push it onto the stack. Whenever you read an operator, you pop the required number of operands from the stack, perform the operation, and push the result back onto the stack.
+
+At the end of the input, the final result will be the only remaining element in your vector. You must print this result to the standard output (stdout).
 
 ### Constraints
 
-Task 2 constraints.
+The input elements (operands and operators) will be provided one per line (separated by \n). You should read them as strings until EOF (End Of File).
+
+Your program should support the basic arithmetic operators: + (addition), - (subtraction), * (multiplication), and / (integer division).
+
+Pay close attention to the order of operations for subtraction and division! If you pop B then A, the operation is A - B or A / B.
+
+You can assume that the input is always a valid RPN expression and there will be no division by zero.
+
+All intermediate and final calculations will fit within a standard 64-bit signed integer (e.g., long on 64-bit systems, or int64_t). Make sure you use the appropriate functions for string-to-number conversion (like atol instead of atoi).
+The final output must be printed directly to stdout, followed by a newline character.
+
+### Examples
+
+```c
+Input:
+20
+30
++
+
+Output:
+50
+
+Explanation:
+
+Read "20", convert to 64-bit int, push to stack. Stack: [20]
+
+Read "30", convert to 64-bit int, push to stack. Stack: [20, 30]
+
+Read "+", pop 30, pop 20. Calculate 20 + 30 = 50. Push 50. Stack: [50]
+
+EOF. The final result is 50.
+```
+
+```c
+Input:
+5
+1
+2
++
+4
+*
++
+3
+-
+
+Output:
+14
+
+Explanation:
+This is the postfix equivalent of the infix expression: 5 + ((1 + 2) * 4) - 3.
+1. Push 5. Stack: [5]
+2. Push 1. Stack: [5, 1]
+3. Push 2. Stack: [5, 1, 2]
+4. Read "+". Pop 2, pop 1. Calculate 1 + 2 = 3. Push 3. Stack: [5, 3]
+5. Push 4. Stack: [5, 3, 4]
+6. Read "*". Pop 4, pop 3. Calculate 3 * 4 = 12. Push 12. Stack: [5, 12]
+7. Read "+". Pop 12, pop 5. Calculate 5 + 12 = 17. Push 17. Stack: [17]
+8. Push 3. Stack: [17, 3]
+9. Read "-". Pop 3, pop 17. Calculate 17 - 3 = 14. Push 14. Stack: [14]
+10. EOF. The final result is 14.
+```
 
 ## Task 3 - Printing (?p)
 
@@ -129,11 +191,13 @@ You have to implement the following function:
 int my_printf(const char *format, ...);
 ```
 
-Apart from the format, the function can take 0, 1 up to n extra arguments. The function will only use the `putc` external function, using other functions is prohibited.
+Apart from the format, the function can take 0, 1 or up to n extra arguments. The function will only use the `putc` external function, using other functions is prohibited.
 
 ### Constraints
 
 The extra arguments can only be unsigned integers (`%lu`), chars (`%c`) and strings(`%s`).
+
+You can assume that the function will be called with the correct parameter types. There will be no strings at `%c`, floats at `%lu`, etc.
 
 ## Task 4 - The Langford Sequence (?p)
 
@@ -145,6 +209,12 @@ Plane back home, flight numbers maybe, they noticed that their flight number was
 
 You have to implement 2 functions: `check_langford` and `generate_langford_sequences`.
 
+A langford sequence is a sequence formed from the sequence {1, 1, 2, 2, ..., n, n}, where there are k elements between the 2 ks in the sequence.
+
+For example a langford sequence for {1, 1, 2, 2, 3, 3} is {2, 3, 1, 2, 1, 3}, as there is 1 element between the 1s, 2 elements between the 2s, and 3 elements between the 3s.
+
+The number n is also known as the order of the langford sequence. {2, 3, 1, 2, 1, 3} is a langford sequence of order 3.
+
 ### Subtask 1 - Checking the sequence
 
 Firstly, you need to know if a sequence is a Langford sequence. For that you will need to implement the following function:
@@ -155,15 +225,45 @@ int check_langford(int *sequence, int len);
 
 The function takes two arguments, the first one is the sequence itself, and the second one is its length, and the functions returns 1 if the sequence is a Langford sequence and 0 otherwise.
 
+### Examples
+
+```c
+check_langford([1, 2, 3, 1, 2, 3], 6) // returns false, there are 2 elements between the two 1s and the two 3s
+
+check_langford([3, 1, 2, 1, 3, 2], 6) // returns true, there is 1 element between the two 1s, two elements between the two 2s and three elements between the two 3s
+```
+
 ### Subtask 2 - Generating the sequence
 
 Now that you can check if a sequence is a Langford sequence, you will need to implement a function that generates them:
 
 ```c
-int *generate_langford_sequences(int k, int *len);
+int **generate_langford_sequences(int k, int *seq_num);
 ```
 
-The function takes two argument. That first argument is the order of the sequence, and the second argument is a pointer to an integer, which you need to set as the length of the generated sequence (it will be 2 * k if a sequence can be generated, or 0 otherwise). The function will return a langford sequence of order k. If there are multiple langford sequences generated, return the one that is bigger lexicographically (3 2 1 > 3 1 2).
+The function takes two argument. That first argument is the order of the sequence, and the second argument is a pointer to an integer, which you need to set as the number of the generated sequences. The function will return all langford sequences of order k. If there are multiple langford sequences generated, return them sorted lexicographically.
+
+### Constraints
+
+All arrays will be dynamically alocated.
+
+### Examples
+
+```c
+generate_langford_sequences(3, &n) // returns ([2, 3, 1, 2, 1, 3], [3, 1, 2, 1, 3, 2]) and sets n = 2.
+
+generate_langford_sequences(5, &n) // returns () and sets n = 0, as there are no langford sequences for k = 5.
+```
+
+## Bonus Task - Welcome Home (bonus p)
+
+### The Story
+
+OTP story
+
+### Problem Statement
+
+
 
 ### Constraints
 
