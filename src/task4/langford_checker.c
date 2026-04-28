@@ -2,7 +2,7 @@
 #include <stdlib.h>
 
 extern int check_langford(int *sequence, int len);
-extern int *generate_langford_sequences(int k, int *len);
+extern int **generate_langford_sequences(int k, int *seq_num);
 
 void check_check_langford(char *test_name) {
 	FILE *in = fopen(test_name, "rt");
@@ -48,18 +48,28 @@ void check_generate_langford_sequences(char *test_name) {
 	int k;
 	fscanf(in, "%d", &k);
 
-	int len;
+	int seq_num;
 
-	int *sequence = generate_langford_sequences(k, &len);
+	int **sequences = generate_langford_sequences(k, &seq_num);
 
-	for (int i = 0; i < len; i++) {
-		printf("%d ", sequence[i]);
+	for (int i = 0; i < seq_num; i++) {
+		for (int j = 0; j < 2 * k; j++) {
+			printf("%d ", sequences[i][j]);
+		}
+		printf("\n");
 	}
-	if (len == 0) {
+	if (seq_num == 0) {
 		printf("There are no langford sequences for k = %d.", k);
 	}
 
 	printf("\n");
+
+	for (int i = 0; i < seq_num; i++) {
+		free(sequences[i]);
+	}
+	if (sequences != NULL) {
+		free(sequences);
+	}
 
 	fclose(in);
 }

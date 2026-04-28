@@ -245,7 +245,9 @@ The function takes two argument. That first argument is the order of the sequenc
 
 ### Constraints
 
-All arrays will be dynamically alocated.
+All arrays will be dynamically alocated, the checker will free them.
+
+If there are no generated sequences, you need to return NULL.
 
 ### Examples
 
