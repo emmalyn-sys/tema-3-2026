@@ -14,7 +14,7 @@ void run_test(const char *test_name) {
 
 int main(int argc, char **argv) {
 	if (argc != 2) {
-		fprintf(stderr, "Usage: .%s <test_nr>\n", argv[0]);
+		printf("Usage: .%s <test_nr>\n", argv[0]);
 		return 1;
 	}
 
@@ -25,7 +25,7 @@ int main(int argc, char **argv) {
 		snprintf(test_name, 100, "input/reverse_polish_notation%d.in", test_no);
 		run_test(test_name);
 	} else {
-		fprintf(stderr, "Unknown test\n");
+		printf("Unknown test\n");
 	}
 
 	return 0;

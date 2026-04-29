@@ -7,7 +7,7 @@ extern int **generate_langford_sequences(int k, int *seq_num);
 void check_check_langford(char *test_name) {
 	FILE *in = fopen(test_name, "rt");
 	if (in == NULL) {
-		fprintf(stderr, "Error opening %s\n", test_name);
+		printf("Error opening %s\n", test_name);
 		return;
 	}
 
@@ -16,7 +16,7 @@ void check_check_langford(char *test_name) {
 
 	int *sequence = malloc (len * sizeof(int));
 	if (sequence == NULL) {
-		fprintf(stderr, "Malloc failed\n");
+		printf("Malloc failed\n");
 		return;
 	}
 
@@ -35,20 +35,21 @@ void check_check_langford(char *test_name) {
 		printf("is not a langford sequence.\n");
 	}
 
+	free(sequence);
 	fclose(in);
 }
 
 void check_generate_langford_sequences(char *test_name) {
 	FILE *in = fopen(test_name, "rt");
 	if (in == NULL) {
-		fprintf(stderr, "Error opening %s\n", test_name);
+		printf("Error opening %s\n", test_name);
 		return;
 	}
 
 	int k;
 	fscanf(in, "%d", &k);
 
-	int seq_num;
+	int seq_num = 1;
 
 	int **sequences = generate_langford_sequences(k, &seq_num);
 
@@ -76,7 +77,7 @@ void check_generate_langford_sequences(char *test_name) {
 
 int main(int argc, char **argv) {
 	if (argc != 2) {
-		fprintf(stderr, "Usage: .%s <test_nr>\n", argv[0]);
+		printf("Usage: .%s <test_nr>\n", argv[0]);
 		return 1;
 	}
 
@@ -90,6 +91,6 @@ int main(int argc, char **argv) {
 		snprintf(test_name, 100, "input/langford%d.in", test_no);
 		check_generate_langford_sequences(test_name);
 	} else {
-		fprintf(stderr, "Unknown test\n");
+		printf("Unknown test\n");
 	}
 }

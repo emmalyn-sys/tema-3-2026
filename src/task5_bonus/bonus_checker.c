@@ -9,12 +9,14 @@ extern void flat_matrix(int *mat, int n);
 void check_ave(char *test_name) {
 	FILE *in = fopen(test_name, "rt");
 	if (in == NULL) {
-		fprintf(stderr, "Error opening %s\n", test_name);
+		printf("Error opening %s\n", test_name);
 		return;
 	}
 
 	char src[100];
 	char dest[100];
+	dest[0] = 0;
+	
 	fscanf(in, "%s", src);
 	int n;
 	fscanf(in, "%d", &n);
@@ -27,12 +29,14 @@ void check_ave(char *test_name) {
 void check_switch_cases(char *test_name) {
 	FILE *in = fopen(test_name, "rt");
 	if (in == NULL) {
-		fprintf(stderr, "Error opening %s\n", test_name);
+		printf("Error opening %s\n", test_name);
 		return;
 	}
 
 	char src[100];
 	char dest[100];
+	dest[0] = 0;
+
 	fscanf(in, "%s", src);
 
 	switch_cases(src, dest);
@@ -43,7 +47,7 @@ void check_switch_cases(char *test_name) {
 void check_heavy(char *test_name) {
 	FILE *in = fopen(test_name, "rt");
 	if (in == NULL) {
-		fprintf(stderr, "Error opening %s\n", test_name);
+		printf("Error opening %s\n", test_name);
 		return;
 	}
 
@@ -56,7 +60,7 @@ void check_heavy(char *test_name) {
 void check_flat_matrix(char *test_name) {
 	FILE *in = fopen(test_name, "rt");
 	if (in == NULL) {
-		fprintf(stderr, "Error opening %s\n", test_name);
+		printf("Error opening %s\n", test_name);
 		return;
 	}
 
@@ -74,7 +78,7 @@ void check_flat_matrix(char *test_name) {
 
 int main(int argc, char **argv) {
 	if (argc != 2) {
-		fprintf(stderr, "Usage: .%s <test_nr>\n", argv[0]);
+		printf("Usage: .%s <test_nr>\n", argv[0]);
 		return 1;
 	}
 
@@ -94,6 +98,6 @@ int main(int argc, char **argv) {
 		snprintf(test_name, 100, "input/bonus%d.in", test_no);
 		check_flat_matrix(test_name);
 	} else {
-		fprintf(stderr, "Unknown test\n");
+		printf("Unknown test\n");
 	}
 }

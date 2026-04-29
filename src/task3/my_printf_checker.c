@@ -70,7 +70,7 @@ void run_test5() {
 
 int main(int argc, char **argv) {
 	if (argc != 2) {
-		fprintf(stderr, "Usage: .%s <test_nr>\n", argv[0]);
+		printf("Usage: .%s <test_nr>\n", argv[0]);
 		return 1;
 	}
 
@@ -98,7 +98,7 @@ int main(int argc, char **argv) {
 			break;
 		}
 		default: {
-			fprintf(stderr, "Unknown test\n");
+			printf("Unknown test\n");
 		}
 	}
 
