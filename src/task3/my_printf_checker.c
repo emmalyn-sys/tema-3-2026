@@ -12,7 +12,7 @@ void run_test1() {
 }
 
 void run_test2() {
-	char format[] = "%lu %lu %c %s %c\n";
+	char format[] = "%lu what's 9 + 10? %lu  %c %s! %c\n";
 	long int1 = 67;
 	long int2 = 21;
 	char char1 = '~';

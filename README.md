@@ -8,8 +8,8 @@
 - Ilinca-Ioana STRUŢU
 ---
 
-### DEADLINE SOFT: WIP 23:59
-### DEADLINE HARD: WIP 23:59
+### DEADLINE SOFT: 21.05.2026 23:59
+### DEADLINE HARD: 26.05.2026 23:59
 
 ---
 
@@ -23,13 +23,19 @@
 
 ---
 
-It is time for our friends to continue their journey across europe. The 
+It is time for our friends to continue their journey across Europe. After visiting the fast moving world of Formula 1, and the calm gardens of Versailles and everything in between, Eli and Edi are exhausted.
+
+Their bags are full and batteries are empty after their adventures, but they still have one more stop before arriving back home to the bug infested dorm back in Regie.
+
+They had just boarded the plane to go to the wonderful beaches of Greece, but got rerouted due to bad weather and reached Poland's capital, Warsaw.
 
 ## Task 1 - My Vector (20p)
 
 ### The Story
 
-Task 1 story.
+As they reach Warsaw and start buying more souvenirs, they start realising they have bought way too many. The two of them want to stop using a simple bag with a fixed size for every items, and instead want to use a modular bag, that can change sizes according to their needs.
+
+They decide that the best bag they can use is a vector, in which they can easily add or remove items, and that will automatically resize based on how many items they currently have. 
 
 ### Problem Statement
 
@@ -105,7 +111,13 @@ free_vector(&v) // frees the vector and sets it as NULL
 
 ### The Story
 
-Poland, duuuh.
+Now that our friends can hold as many items as they want they start asking the real question. How much money have they spent on this whole adventure. They start adding each item by hand, getting lost in who paid what, how much an item was discounted, and how much of each item they bought.
+
+Luckily, their answer came from a place they expected the least, The National Museum of Technology. They saw an exhibition on ways to compute large numbers throughout history. From the first abacus developed by the Sumerians, to today's supercomputers. But it wasn't the supercomputers who caught their eyes, but something much more local.
+
+They saw that in 1924 a Polish mathematician invented a way to write complex algebra without using parentheses, rather he wrote the calculation by writing the operand before the operators. Instead of 1 + 2, he wrote + 1 2.
+
+In the 1950's and 1960's this Polish Notation was adapted to work better for stack based computation in the early computer era, in which the order was reversed, naming it Reverse Polish Notation.
 
 ### Problem Statement
 
@@ -203,6 +215,13 @@ The extra arguments can only be unsigned integers (`%lu`), chars (`%c`) and stri
 
 You can assume that the function will be called with the correct parameter types. There will be no strings at `%c`, floats at `%lu`, etc.
 
+### Examples
+
+```c
+my_printf("Hello from %s, I like the number %lu%c\n", "Alexandru", 2, '!');
+// prints "Hello from Alexandru, I like the number 2!"
+```
+
 ## Task 4 - The Langford Sequence (35p)
 
 ### The Story
@@ -213,7 +232,7 @@ Plane back home, flight numbers maybe, they noticed that their flight number was
 
 You have to implement 2 functions: `check_langford` and `generate_langford_sequences`.
 
-A langford sequence is a sequence formed from the sequence {1, 1, 2, 2, ..., n, n}, where there are k elements between the 2 ks in the sequence.
+A langford sequence is a sequence formed from the sequence {1, 1, 2, 2, ..., n, n}, where there are k elements between each pair of k and k.
 
 For example a langford sequence for {1, 1, 2, 2, 3, 3} is {2, 3, 1, 2, 1, 3}, as there is 1 element between the 1s, 2 elements between the 2s, and 3 elements between the 3s.
 
@@ -242,10 +261,10 @@ check_langford([3, 1, 2, 1, 3, 2], 6) // returns true, there is 1 element betwee
 Now that you can check if a sequence is a Langford sequence, you will need to implement a function that generates them:
 
 ```c
-int **generate_langford_sequences(int k, int *seq_num);
+int **generate_langford_sequences(int n, int *seq_num);
 ```
 
-The function takes two argument. That first argument is the order of the sequence, and the second argument is a pointer to an integer, which you need to set as the number of the generated sequences. The function will return all langford sequences of order k. If there are multiple langford sequences generated, return them sorted lexicographically.
+The function takes two arguments. That first argument is the order of the sequence, and the second argument is a pointer to an integer, which you need to set as the number of the generated sequences. The function will return all langford sequences of order k. If there are multiple langford sequences generated, return them sorted lexicographically.
 
 ### Constraints
 

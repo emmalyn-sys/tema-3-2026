@@ -1,2 +1,2 @@
-"%lu %lu %c %s %c\n"
+"%lu what's 9 + 10? %lu  %c %s! %c\n"
 67 21 '~' "YEAH" 'p'
