@@ -25,7 +25,7 @@
 
 It is time for our friends to continue their journey across europe. The 
 
-## Task 1 - My Vector (?p)
+## Task 1 - My Vector (20p)
 
 ### The Story
 
@@ -101,7 +101,7 @@ get_element(v, 2) // returns -1, prints "Error: len <= 2"
 free_vector(&v) // frees the vector and sets it as NULL
 ```
 
-## Task 2 - Reverse Polish Notation (?p)
+## Task 2 - Reverse Polish Notation (20p)
 
 ### The Story
 
@@ -181,7 +181,7 @@ This is the postfix equivalent of the infix expression: 5 + ((1 + 2) * 4) - 3.
 10. EOF. The final result is 14.
 ```
 
-## Task 3 - Printing (?p)
+## Task 3 - Printing (25p)
 
 ### The Story
 
@@ -203,7 +203,7 @@ The extra arguments can only be unsigned integers (`%lu`), chars (`%c`) and stri
 
 You can assume that the function will be called with the correct parameter types. There will be no strings at `%c`, floats at `%lu`, etc.
 
-## Task 4 - The Langford Sequence (?p)
+## Task 4 - The Langford Sequence (35p)
 
 ### The Story
 
@@ -219,7 +219,7 @@ For example a langford sequence for {1, 1, 2, 2, 3, 3} is {2, 3, 1, 2, 1, 3}, as
 
 The number n is also known as the order of the langford sequence. {2, 3, 1, 2, 1, 3} is a langford sequence of order 3.
 
-### Subtask 1 - Checking the sequence
+### Subtask 1 - Checking the sequence (5p)
 
 Firstly, you need to know if a sequence is a Langford sequence. For that you will need to implement the following function:
 
@@ -237,7 +237,7 @@ check_langford([1, 2, 3, 1, 2, 3], 6) // returns false, there are 2 elements bet
 check_langford([3, 1, 2, 1, 3, 2], 6) // returns true, there is 1 element between the two 1s, two elements between the two 2s and three elements between the two 3s
 ```
 
-### Subtask 2 - Generating the sequence
+### Subtask 2 - Generating the sequence (30p)
 
 Now that you can check if a sequence is a Langford sequence, you will need to implement a function that generates them:
 
@@ -261,7 +261,7 @@ generate_langford_sequences(3, &n) // returns ([2, 3, 1, 2, 1, 3], [3, 1, 2, 1, 
 generate_langford_sequences(5, &n) // returns () and sets n = 0, as there are no langford sequences for k = 5.
 ```
 
-## Bonus Task - Welcome Home (bonus p)
+## Bonus Task - Welcome Home (20p)
 
 ### The Story
 
