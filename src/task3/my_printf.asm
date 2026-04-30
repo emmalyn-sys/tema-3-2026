@@ -5,7 +5,8 @@ section .text
 global my_printf
 
 my_printf:
-	enter 0,0
+	push rbp
+	mov rbp, rsp
 	xor rax, rax
 	; TODO - write the my_printf function
 	leave

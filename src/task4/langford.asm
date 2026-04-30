@@ -6,14 +6,16 @@ global check_langford
 global generate_langford_sequences
 
 check_langford:
-	enter 0, 0
+	push rbp
+	mov rbp, rsp
 	xor rax, rax
 	; TODO - write the check_langford function
 	leave
 	ret
 
 generate_langford_sequences:
-	enter 0, 0
+	push rbp
+	mov rbp, rsp
 	xor rax, rax
 	; TODO - write the generate_langford_sequences function
 	leave

@@ -5,7 +5,8 @@ section .text
 global reverse_polish_notation
 
 reverse_polish_notation:
-	enter 0,0
+	push rbp
+	mov rbp, rsp
 	xor rax, rax
 	; TODO - write the reverse_polish_notation function
 	leave

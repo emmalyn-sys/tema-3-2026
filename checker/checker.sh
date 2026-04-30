@@ -126,7 +126,7 @@ cd ../../
 echo "----------------------------- TASK 3 ------------------------------"
 TASK3_SCORE=0
 NUM_TESTS=5
-POINTS_PER_TEST=5
+POINTS_PER_TEST=4
 
 # move to task dir
 cd src/task3
@@ -163,7 +163,7 @@ fi
 
 TOTAL_SCORE=$((TOTAL_SCORE + TASK3_SCORE))
 
-printf -- "----------------------- TASK 3 SCORE: %d/25 ------------------------\n\n" $TASK3_SCORE
+printf -- "----------------------- TASK 3 SCORE: %d/20 ------------------------\n\n" $TASK3_SCORE
 
 # cleaning
 make clean > /dev/null
@@ -217,7 +217,7 @@ printf -- "---------------------- TASK 4 - 1 SCORE: %d/5 ----------------------\
 echo "--------------------------- TASK 4 - 2 ----------------------------"
 TASK4_2_SCORE=0
 NUM_TESTS=5
-POINTS_PER_TEST=6
+POINTS_PER_TEST=5
 
 if [ ! -f "./langford_checker" ]; then
 	echo -e "Checker not found\n"
@@ -250,7 +250,7 @@ fi
 
 TOTAL_SCORE=$((TOTAL_SCORE + TASK4_2_SCORE))
 
-printf -- "--------------------- TASK 4 - 2 SCORE: %d/30 ----------------------\n\n" $TASK4_2_SCORE
+printf -- "--------------------- TASK 4 - 2 SCORE: %d/25 ----------------------\n\n" $TASK4_2_SCORE
 
 # cleaning
 make clean > /dev/null
@@ -296,19 +296,52 @@ else
 	done
 fi
 
-BONUS_SCORE=$((BONUS_SCORE * TOTAL_SCORE / 100))
-
 printf -- "------------------------ BONUS SCORE: %d/20 ------------------------\n\n" $BONUS_SCORE
-
-TOTAL_SCORE=$((TOTAL_SCORE + BONUS_SCORE))
-
-printf -- "------------------------ TOTAL SCORE: %d/100 -----------------------\n\n" $TOTAL_SCORE
 
 # cleaning
 make clean > /dev/null
 
 # return to root dir
 cd ../../
+
+echo "----------------------------- LINTER ------------------------------"
+
+LINTER_SCORE=10
+LINTER_FAILED=0
+
+ASM_FILES=$(find "$ROOT_DIR/src" -name "*.asm")
+
+if [ -z "$ASM_FILES" ]; then
+	echo "where are the .asm files bro"
+	LINTER_FAILED=1
+else
+	for FILE in $ASM_FILES; do
+		# run the linter
+		LINTER_OUT=$(PYTHONPATH="$ROOT_DIR" python3 "$ROOT_DIR/checker/linter/linter-script-file" "$FILE" 2>&1)
+
+		# check if anything was printed
+		if [ -n "$LINTER_OUT" ]; then
+			echo "Linter warnings in $FILE:"
+			echo "$LINTER_OUT"
+			LINTER_FAILED=1
+		fi
+	done
+fi
+
+if [ $LINTER_FAILED -eq 1 ]; then
+	LINTER_SCORE=0
+fi
+
+
+printf -- "------------------------ LINTER SCORE: %d/10 -----------------------\n\n" $LINTER_SCORE
+
+TOTAL_SCORE=$((TOTAL_SCORE + LINTER_SCORE))
+
+BONUS_SCORE=$((BONUS_SCORE * TOTAL_SCORE / 100))
+
+TOTAL_SCORE=$((TOTAL_SCORE + BONUS_SCORE))
+
+printf -- "------------------------ TOTAL SCORE: %d/100 -----------------------\n\n" $TOTAL_SCORE
 
 if [ "$1" == "-clean" ]; then
 	find src/ -type f -name "*.out" -delete

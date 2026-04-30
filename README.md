@@ -193,7 +193,7 @@ This is the postfix equivalent of the infix expression: 5 + ((1 + 2) * 4) - 3.
 10. EOF. The final result is 14.
 ```
 
-## Task 3 - Printing (25p)
+## Task 3 - Printing (20p)
 
 ### The Story
 
@@ -224,7 +224,7 @@ my_printf("Hello from %s, I like the number %lu%c\n", "Alexandru", 2, '!');
 // prints "Hello from Alexandru, I like the number 2!"
 ```
 
-## Task 4 - The Langford Sequence (35p)
+## Task 4 - The Langford Sequence (30p)
 
 ### The Story
 
@@ -260,7 +260,7 @@ check_langford([1, 2, 3, 1, 2, 3], 6) // returns false, there are 2 elements bet
 check_langford([3, 1, 2, 1, 3, 2], 6) // returns true, there is 1 element between the two 1s, two elements between the two 2s and three elements between the two 3s
 ```
 
-### Subtask 2 - Generating the sequence (30p)
+### Subtask 2 - Generating the sequence (25p)
 
 Now that you can check if a sequence is a Langford sequence, you will need to implement a function that generates them:
 
@@ -345,6 +345,15 @@ void flat_matrix(int *mat, int n);
 Mat is a flattened n * n matrix, where the element which was originally at [i][j] is now saved at [i * n + j].
 
 The function will print to stdout the biggest number from each column, separated by a new-line.
+
+## Coding Style (10p)
+
+To be able to use your solutions in the implementation of the secret algorithm, Eli needs well-structured and readable assembly code that follows a few good practice rules:
+
+- writing readable code
+- consistent indentation (the recommendation is to place labels at the beginning of the line and indent instructions with one tab)
+- using meaningful names for labels
+- including **relevant and necessary** comments in the code
 
 ## Checker
 

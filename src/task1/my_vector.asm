@@ -17,49 +17,56 @@ global free_vector
 ;	}
 
 new_vector:
-	enter 0,0
+	push rbp
+	mov rbp, rsp
 	xor rax, rax
 	; TODO - write the new_vector function
 	leave
 	ret
 
 set_element:
-	enter 0,0
+	push rbp
+	mov rbp, rsp
 	xor rax, rax
 	; TODO - write the set_element function
 	leave
 	ret
 
 get_element:
-	enter 0,0
+	push rbp
+	mov rbp, rsp
 	xor rax, rax
 	; TODO - write the get_element function
 	leave
 	ret
 
 push_element:
-	enter 0,0
+	push rbp
+	mov rbp, rsp
 	xor rax, rax
 	; TODO - write the push_element function
 	leave
 	ret
 
 pop_element:
-	enter 0,0
+	push rbp
+	mov rbp, rsp
 	xor rax, rax
 	; TODO - write the pop_element function
 	leave
 	ret
 
 print_vector:
-	enter 0,0
+	push rbp
+	mov rbp, rsp
 	xor rax, rax
 	; TODO - write the print_vector function
 	leave
 	ret
 
 free_vector:
-	enter 0,0
+	push rbp
+	mov rbp, rsp
 	xor rax, rax
 	; TODO - write the free_vector function
 	leave
