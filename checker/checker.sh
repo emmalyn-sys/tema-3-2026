@@ -349,6 +349,8 @@ TOTAL_SCORE=$((TOTAL_SCORE + BONUS_SCORE))
 
 printf -- "------------------------ TOTAL SCORE: %d/100 -----------------------\n\n" $TOTAL_SCORE
 
+printf "Total:%d/100\n" $TOTAL_SCORE
+
 if [ "$1" == "-clean" ]; then
 	find src/ -type f -name "*.out" -delete
 fi
