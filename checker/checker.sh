@@ -51,6 +51,7 @@ else
 				TASK1_SCORE=$((TASK1_SCORE + POINTS_PER_TEST))
 			else
 				printf "Test %02d-------------------------------------FAILED (Wrong  Ans): 0p\n" $i
+				diff -u ref/my_vector$i.ref output/my_vector$i.out
 			fi
 		elif [ $EXIT_CODE -eq 1 ]; then
 			printf "Test %02d-------------------------------------FAILED ( Valgrind ): 0p\n" $i
@@ -99,6 +100,7 @@ else
 				TASK2_SCORE=$((TASK2_SCORE + POINTS_PER_TEST))
 			else
 				printf "Test %02d-------------------------------------FAILED (Wrong  Ans): 0p\n" $i
+				diff -u ref/reverse_polish_notation$i.ref output/reverse_polish_notation$i.out
 			fi
 		elif [ $EXIT_CODE -eq 1 ]; then
 			printf "Test %02d-------------------------------------FAILED ( Valgrind ): 0p\n" $i
@@ -147,6 +149,7 @@ else
 				TASK3_SCORE=$((TASK3_SCORE + POINTS_PER_TEST))
 			else
 				printf "Test %02d-------------------------------------FAILED (Wrong  Ans): 0p\n" $i
+				diff -u ref/my_printf$i.ref output/my_printf$i.out
 			fi
 		elif [ $EXIT_CODE -eq 1 ]; then
 			printf "Test %02d-------------------------------------FAILED ( Valgrind ): 0p\n" $i
@@ -196,6 +199,7 @@ else
 				TASK4_1_SCORE=$((TASK4_1_SCORE + POINTS_PER_TEST))
 			else
 				printf "Test %02d-------------------------------------FAILED (Wrong  Ans): 0p\n" $i
+				diff -u ref/langford$i.ref output/langford$i.out
 			fi
 		elif [ $EXIT_CODE -eq 1 ]; then
 			printf "Test %02d-------------------------------------FAILED ( Valgrind ): 0p\n" $i
@@ -234,6 +238,7 @@ else
 				TASK4_2_SCORE=$((TASK4_2_SCORE + POINTS_PER_TEST))
 			else
 				printf "Test %02d-------------------------------------FAILED (Wrong  Ans): 0p\n" $i
+				diff -u ref/langford$TEST_NUM.ref output/langford$TEST_NUM.out
 			fi
 		elif [ $EXIT_CODE -eq 1 ]; then
 			printf "Test %02d-------------------------------------FAILED ( Valgrind ): 0p\n" $i
@@ -282,6 +287,7 @@ else
 				BONUS_SCORE=$((BONUS_SCORE + POINTS_PER_TEST))
 			else
 				printf "Test %02d-------------------------------------FAILED (Wrong  Ans): 0p\n" $i
+				diff -u ref/bonus$i.ref output/bonus$i.out
 			fi
 		elif [ $EXIT_CODE -eq 1 ]; then
 			printf "Test %02d-------------------------------------FAILED ( Valgrind ): 0p\n" $i
