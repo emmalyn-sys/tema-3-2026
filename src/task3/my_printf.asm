@@ -1,3 +1,5 @@
+section .note.GNU-stack
+
 section .text
 
 global my_printf

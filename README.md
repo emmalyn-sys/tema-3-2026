@@ -57,11 +57,11 @@ void print_vector(struct vector *vec);
 void free_vector(struct vector **vec);
 ```
 
-The vector structure is composed of a pointer to a dynamically allocated array, the length of the array, and it's capacity. The functions have the following behaviour:
+The vector structure is composed of a pointer to a dynamically allocated array, the length of the array, and its capacity. The functions have the following behaviour:
 
 `new_vector`: Allocates a vector on the heap, sets the fields and returns it's address.
 
-`set_element`: Sets the element elem at position pos, if the position is smaller then the length of the array. Returns the position if the position is valid, or -1 otherwise.
+`set_element`: Sets the element elem at position pos, if the position is smaller than the length of the array. Returns the position if the position is valid, or -1 otherwise.
 
 `get_element`: Returns the element at position pos, if the position is smaller that the length of the array, or -1 otherwise.
 
@@ -228,7 +228,9 @@ my_printf("Hello from %s, I like the number %lu%c\n", "Alexandru", 2, '!');
 
 ### The Story
 
-Plane back home, flight numbers maybe, they noticed that their flight number was 312132.
+After the little ticket panic, Eli and Edi catch their flight. While listing to the flight attendant's safety instructions, Eli notices something interesting about the flight number. 
+
+Their number is 312132, which is a special number, as there are 3 digits between the two 3s, 2 digits between the two 2s and 1 digit between the two 1s. Edi tells her that this is a langford sequence, and she wants to try see if she can find more langford sequences to pass the time in the air.
 
 ### Problem Statement
 
@@ -286,7 +288,9 @@ generate_langford_sequences(5, &n) // returns () and sets n = 0, as there are no
 
 ### The Story
 
-OTP story
+Touchdown! The plane lands at Aurel Vlaicu Airport in Bucharest, and our friends are almost home.
+
+They take the bus back home to Regie, but when they enter their dorm, they find that they can't enter their rooms, as their roomates played a prank on them, and won't allow them to enter until they don't solve a set of puzzles for them.
 
 ### Problem Statement
 
@@ -344,8 +348,10 @@ The function will print to stdout the biggest number from each column, separated
 
 ## Checker
 
-Checker usage.
+To use the checker you need to run `./checker/checker.sh`.
+
+To get the actual grade you need to upload your zip archive on moodle (use `make pack` in `./src`)
 
 ## The adventure comes to an end
 
-Ending text.
+With their doors finally open, they can rest after their long journey. They open their laptop to see what awaits them in the next semester, and Eli can't wait to learn more about the computer she is using and how it works in the Operating Systems course, while Edi awaits the Algorithm Analysis course, to know how fast and efficient his code is.

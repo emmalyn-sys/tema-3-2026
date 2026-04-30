@@ -11,8 +11,8 @@ TASKS=("task1" "task2" "task3" "task4" "task5_bonus")
 for TASK in "${TASKS[@]}"; do
 	if [ -d "src/$TASK" ]; then
 		# clean then make
-		make clean -C "src/$TASK" #> /dev/null 2>&1
-		make -C "src/$TASK" #> /dev/null 2>&1
+		make clean -C "src/$TASK" > /dev/null
+		make -C "src/$TASK" > /dev/null
 		
 		if [ $? -ne 0 ]; then
 			echo "Compilation failed for $TASK!"
