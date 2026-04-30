@@ -15,10 +15,6 @@
 
 ### Time to go home with Eli and Edi
 
-<div align="center">
-    <img title="IDS" alt="IDS" src="./src/images/placeholder.png" width=auto height=auto>
-</div>
-
 **Eli reminds you that the homework should be solved on the PCLP2 virtual machine. Edi advises you that even if you are using a different system (native Linux, WSL, etc) you should still check your solution on the PCLP2 virtual machine**
 
 ---
@@ -30,6 +26,10 @@ Their bags are full and batteries are empty after their adventures, but they sti
 They had just boarded the plane to go to the wonderful beaches of Greece, but got rerouted due to bad weather and reached Poland's capital, Warsaw.
 
 ## Task 1 - My Vector (20p)
+
+<div align="center">
+    <img title="IDS" alt="IDS" src="./src/images/vector.jpg" width=auto height=auto>
+</div>
 
 ### The Story
 
@@ -108,6 +108,10 @@ free_vector(&v) // frees the vector and sets it as NULL
 ```
 
 ## Task 2 - Reverse Polish Notation (20p)
+
+<div align="center">
+    <img title="IDS" alt="IDS" src="./src/images/rpn.jpg" width=auto height=auto>
+</div>
 
 ### The Story
 
@@ -195,6 +199,10 @@ This is the postfix equivalent of the infix expression: 5 + ((1 + 2) * 4) - 3.
 
 ## Task 3 - Printing (20p)
 
+<div align="center">
+    <img title="IDS" alt="IDS" src="./src/images/printf.jpg" width=auto height=auto>
+</div>
+
 ### The Story
 
 Before heading to the airport to catch their flight home, they find out that the IT department at Warsaw Chopin Airport are having a scheduled maintenance and are not accepting digital tickets, only ones that are printed on paper.
@@ -225,6 +233,10 @@ my_printf("Hello from %s, I like the number %lu%c\n", "Alexandru", 2, '!');
 ```
 
 ## Task 4 - The Langford Sequence (30p)
+
+<div align="center">
+    <img title="IDS" alt="IDS" src="./src/images/langford.jpg" width=auto height=auto>
+</div>
 
 ### The Story
 
@@ -286,6 +298,10 @@ generate_langford_sequences(5, &n) // returns () and sets n = 0, as there are no
 
 ## Bonus Task - Welcome Home (20p)
 
+<div align="center">
+    <img title="IDS" alt="IDS" src="./src/images/bonus.jpg" width=auto height=auto>
+</div>
+
 ### The Story
 
 Touchdown! The plane lands at Aurel Vlaicu Airport in Bucharest, and our friends are almost home.
@@ -293,6 +309,10 @@ Touchdown! The plane lands at Aurel Vlaicu Airport in Bucharest, and our friends
 They take the bus back home to Regie, but when they enter their dorm, they find that they can't enter their rooms, as their roomates played a prank on them, and won't allow them to enter until they don't solve a set of puzzles for them.
 
 ### Problem Statement
+
+The bonus points will be scaled with the rest of the assignment points (tasks 1 to 4 and coding style). For example if you have 80p on the main assignment and get 20p on the bonus task, your total score will be 20 * 80 / 100 + 80 = 96 points.
+
+The bonus points can help towards points lost on other assignments, but not on any other activity.
 
 You will need to implement the following functions: `ave`, `switch_cases`, `heavy` and `flat_matrix`.
 

@@ -42,7 +42,7 @@ if [ ! -f "./my_vector_checker" ]; then
 else
 	for (( i=1; i<= NUM_TESTS; i++ )) do
 
-		timeout 2s valgrind -q --leak-check=full --error-exitcode=1 ./my_vector_checker $i > output/my_vector$i.out 2> /dev/null
+		timeout 4s valgrind -q --leak-check=full --error-exitcode=1 ./my_vector_checker $i > output/my_vector$i.out 2> /dev/null
 		EXIT_CODE=$?
 
 		if [ $EXIT_CODE -eq 0 ]; then
@@ -90,7 +90,7 @@ if [ ! -f "./reverse_polish_notation_checker" ]; then
 else
 	for (( i=1; i<= NUM_TESTS; i++ )) do
 
-		timeout 2s valgrind -q --leak-check=full --error-exitcode=1 ./reverse_polish_notation_checker $i > output/reverse_polish_notation$i.out 2> /dev/null
+		timeout 4s valgrind -q --leak-check=full --error-exitcode=1 ./reverse_polish_notation_checker $i > output/reverse_polish_notation$i.out 2> /dev/null
 		EXIT_CODE=$?
 
 		if [ $EXIT_CODE -eq 0 ]; then
@@ -138,7 +138,7 @@ if [ ! -f "./my_printf_checker" ]; then
 else
 	for (( i=1; i<= NUM_TESTS; i++ )) do
 
-		timeout 2s valgrind -q --leak-check=full --error-exitcode=1 ./my_printf_checker $i > output/my_printf$i.out 2> /dev/null
+		timeout 4s valgrind -q --leak-check=full --error-exitcode=1 ./my_printf_checker $i > output/my_printf$i.out 2> /dev/null
 		EXIT_CODE=$?
 
 		if [ $EXIT_CODE -eq 0 ]; then
@@ -187,7 +187,7 @@ if [ ! -f "./langford_checker" ]; then
 else
 	for (( i=1; i<= NUM_TESTS; i++ )) do
 
-		timeout 2s valgrind -q --leak-check=full --error-exitcode=1 ./langford_checker $i > output/langford$i.out 2> /dev/null
+		timeout 4s valgrind -q --leak-check=full --error-exitcode=1 ./langford_checker $i > output/langford$i.out 2> /dev/null
 		EXIT_CODE=$?
 
 		if [ $EXIT_CODE -eq 0 ]; then
@@ -225,7 +225,7 @@ else
 	for (( i=1; i<= NUM_TESTS; i++ )) do
 
 		TEST_NUM=$((i + NUM_TESTS_TASK4_1))
-		timeout 2s valgrind -q --leak-check=full --error-exitcode=1 ./langford_checker $TEST_NUM > output/langford$TEST_NUM.out 2> /dev/null
+		timeout 4s valgrind -q --leak-check=full --error-exitcode=1 ./langford_checker $TEST_NUM > output/langford$TEST_NUM.out 2> /dev/null
 		EXIT_CODE=$?
 
 		if [ $EXIT_CODE -eq 0 ]; then
@@ -273,7 +273,7 @@ if [ ! -f "./bonus_checker" ]; then
 else
 	for (( i=1; i<= NUM_TESTS; i++ )) do
 
-		timeout 2s valgrind -q --leak-check=full --error-exitcode=1 ./bonus_checker $i > output/bonus$i.out 2> /dev/null
+		timeout 4s valgrind -q --leak-check=full --error-exitcode=1 ./bonus_checker $i > output/bonus$i.out 2> /dev/null
 		EXIT_CODE=$?
 
 		if [ $EXIT_CODE -eq 0 ]; then

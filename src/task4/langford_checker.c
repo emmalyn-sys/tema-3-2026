@@ -60,10 +60,8 @@ void check_generate_langford_sequences(char *test_name) {
 		printf("\n");
 	}
 	if (seq_num == 0) {
-		printf("There are no langford sequences for k = %d.", k);
+		printf("There are no langford sequences for k = %d.\n", k);
 	}
-
-	printf("\n");
 
 	for (int i = 0; i < seq_num; i++) {
 		free(sequences[i]);
