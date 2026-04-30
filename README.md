@@ -197,7 +197,9 @@ This is the postfix equivalent of the infix expression: 5 + ((1 + 2) * 4) - 3.
 
 ### The Story
 
-Germany - the first printing press.
+Before heading to the airport to catch their flight home, they find out that the IT department at Warsaw Chopin Airport are having a scheduled maintenance and are not accepting digital tickets, only ones that are printed on paper.
+
+In a hurry they enter a dusty antique store, where they find a vintage computer linked to a clunky dot-matrix printer. There is only one problem, the computer does not have a full standard C library install. The library does not have the function they are looking for, which is `printf()`, but it luckily has the `putc()` function, which can be used to write it.
 
 ### Problem Statement
 

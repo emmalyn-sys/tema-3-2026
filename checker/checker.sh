@@ -47,19 +47,19 @@ else
 
 		if [ $EXIT_CODE -eq 0 ]; then
 			if diff ref/my_vector$i.ref output/my_vector$i.out  > /dev/null 2>&1; then
-				printf "Test %d---------------------------------------------------PASSED: %dp\n" $i $POINTS_PER_TEST
+				printf "Test %02d--------------------------------------------------PASSED: %dp\n" $i $POINTS_PER_TEST
 				TASK1_SCORE=$((TASK1_SCORE + POINTS_PER_TEST))
 			else
-				printf "Test %d--------------------------------------FAILED (Wrong  Ans): 0p\n" $i
+				printf "Test %02d-------------------------------------FAILED (Wrong  Ans): 0p\n" $i
 			fi
 		elif [ $EXIT_CODE -eq 1 ]; then
-			printf "Test %d--------------------------------------FAILED ( Valgrind ): 0p\n" $i
+			printf "Test %02d-------------------------------------FAILED ( Valgrind ): 0p\n" $i
 		elif [ $EXIT_CODE -eq 124 ]; then
-			printf "Test %d--------------------------------------FAILED (Time Limit): 0p\n" $i
+			printf "Test %02d-------------------------------------FAILED (Time Limit): 0p\n" $i
 		elif [ $EXIT_CODE -eq 139 ]; then
-			printf "Test %d--------------------------------------FAILED (Seg  Fault): 0p\n" $i
+			printf "Test %02d-------------------------------------FAILED (Seg  Fault): 0p\n" $i
 		else
-			printf "Test %d--------------------------------------FAILED (Wrong  Ans): 0p\n" $i
+			printf "Test %02d-------------------------------------FAILED (Wrong  Ans): 0p\n" $i
 		fi
 	
 	done
@@ -95,19 +95,19 @@ else
 
 		if [ $EXIT_CODE -eq 0 ]; then
 			if diff ref/reverse_polish_notation$i.ref output/reverse_polish_notation$i.out > /dev/null 2>&1; then
-				printf "Test %d---------------------------------------------------PASSED: %dp\n" $i $POINTS_PER_TEST
+				printf "Test %02d--------------------------------------------------PASSED: %dp\n" $i $POINTS_PER_TEST
 				TASK2_SCORE=$((TASK2_SCORE + POINTS_PER_TEST))
 			else
-				printf "Test %d--------------------------------------FAILED (Wrong  Ans): 0p\n" $i
+				printf "Test %02d-------------------------------------FAILED (Wrong  Ans): 0p\n" $i
 			fi
 		elif [ $EXIT_CODE -eq 1 ]; then
-			printf "Test %d--------------------------------------FAILED ( Valgrind ): 0p\n" $i
+			printf "Test %02d-------------------------------------FAILED ( Valgrind ): 0p\n" $i
 		elif [ $EXIT_CODE -eq 124 ]; then
-			printf "Test %d--------------------------------------FAILED (Time Limit): 0p\n" $i
+			printf "Test %02d-------------------------------------FAILED (Time Limit): 0p\n" $i
 		elif [ $EXIT_CODE -eq 139 ]; then
-			printf "Test %d--------------------------------------FAILED (Seg  Fault): 0p\n" $i
+			printf "Test %02d-------------------------------------FAILED (Seg  Fault): 0p\n" $i
 		else
-			printf "Test %d--------------------------------------FAILED (Wrong  Ans): 0p\n" $i
+			printf "Test %02d-------------------------------------FAILED (Wrong  Ans): 0p\n" $i
 		fi
 	
 	done
@@ -143,19 +143,19 @@ else
 
 		if [ $EXIT_CODE -eq 0 ]; then
 			if diff ref/my_printf$i.ref output/my_printf$i.out > /dev/null 2>&1; then
-				printf "Test %d---------------------------------------------------PASSED: %dp\n" $i $POINTS_PER_TEST
+				printf "Test %02d--------------------------------------------------PASSED: %dp\n" $i $POINTS_PER_TEST
 				TASK3_SCORE=$((TASK3_SCORE + POINTS_PER_TEST))
 			else
-				printf "Test %d--------------------------------------FAILED (Wrong  Ans): 0p\n" $i
+				printf "Test %02d-------------------------------------FAILED (Wrong  Ans): 0p\n" $i
 			fi
 		elif [ $EXIT_CODE -eq 1 ]; then
-			printf "Test %d--------------------------------------FAILED ( Valgrind ): 0p\n" $i
+			printf "Test %02d-------------------------------------FAILED ( Valgrind ): 0p\n" $i
 		elif [ $EXIT_CODE -eq 124 ]; then
-			printf "Test %d--------------------------------------FAILED (Time Limit): 0p\n" $i
+			printf "Test %02d-------------------------------------FAILED (Time Limit): 0p\n" $i
 		elif [ $EXIT_CODE -eq 139 ]; then
-			printf "Test %d--------------------------------------FAILED (Seg  Fault): 0p\n" $i
+			printf "Test %02d-------------------------------------FAILED (Seg  Fault): 0p\n" $i
 		else
-			printf "Test %d--------------------------------------FAILED (Wrong  Ans): 0p\n" $i
+			printf "Test %02d-------------------------------------FAILED (Wrong  Ans): 0p\n" $i
 		fi
 	
 	done
@@ -192,19 +192,19 @@ else
 
 		if [ $EXIT_CODE -eq 0 ]; then
 			if diff ref/langford$i.ref output/langford$i.out > /dev/null 2>&1; then
-				printf "Test %d---------------------------------------------------PASSED: %dp\n" $i $POINTS_PER_TEST
+				printf "Test %02d--------------------------------------------------PASSED: %dp\n" $i $POINTS_PER_TEST
 				TASK4_1_SCORE=$((TASK4_1_SCORE + POINTS_PER_TEST))
 			else
-				printf "Test %d--------------------------------------FAILED (Wrong  Ans): 0p\n" $i
+				printf "Test %02d-------------------------------------FAILED (Wrong  Ans): 0p\n" $i
 			fi
 		elif [ $EXIT_CODE -eq 1 ]; then
-			printf "Test %d--------------------------------------FAILED ( Valgrind ): 0p\n" $i
+			printf "Test %02d-------------------------------------FAILED ( Valgrind ): 0p\n" $i
 		elif [ $EXIT_CODE -eq 124 ]; then
-			printf "Test %d--------------------------------------FAILED (Time Limit): 0p\n" $i
+			printf "Test %02d-------------------------------------FAILED (Time Limit): 0p\n" $i
 		elif [ $EXIT_CODE -eq 139 ]; then
-			printf "Test %d--------------------------------------FAILED (Seg  Fault): 0p\n" $i
+			printf "Test %02d-------------------------------------FAILED (Seg  Fault): 0p\n" $i
 		else
-			printf "Test %d--------------------------------------FAILED (Wrong  Ans): 0p\n" $i
+			printf "Test %02d-------------------------------------FAILED (Wrong  Ans): 0p\n" $i
 		fi
 	
 	done
@@ -230,19 +230,19 @@ else
 
 		if [ $EXIT_CODE -eq 0 ]; then
 			if diff ref/langford$TEST_NUM.ref output/langford$TEST_NUM.out > /dev/null 2>&1; then
-				printf "Test %d---------------------------------------------------PASSED: %dp\n" $i $POINTS_PER_TEST
+				printf "Test %02d--------------------------------------------------PASSED: %dp\n" $i $POINTS_PER_TEST
 				TASK4_2_SCORE=$((TASK4_2_SCORE + POINTS_PER_TEST))
 			else
-				printf "Test %d--------------------------------------FAILED (Wrong  Ans): 0p\n" $i
+				printf "Test %02d-------------------------------------FAILED (Wrong  Ans): 0p\n" $i
 			fi
 		elif [ $EXIT_CODE -eq 1 ]; then
-			printf "Test %d--------------------------------------FAILED ( Valgrind ): 0p\n" $i
+			printf "Test %02d-------------------------------------FAILED ( Valgrind ): 0p\n" $i
 		elif [ $EXIT_CODE -eq 124 ]; then
-			printf "Test %d--------------------------------------FAILED (Time Limit): 0p\n" $i
+			printf "Test %02d-------------------------------------FAILED (Time Limit): 0p\n" $i
 		elif [ $EXIT_CODE -eq 139 ]; then
-			printf "Test %d--------------------------------------FAILED (Seg  Fault): 0p\n" $i
+			printf "Test %02d-------------------------------------FAILED (Seg  Fault): 0p\n" $i
 		else
-			printf "Test %d--------------------------------------FAILED (Wrong  Ans): 0p\n" $i
+			printf "Test %02d-------------------------------------FAILED (Wrong  Ans): 0p\n" $i
 		fi
 	
 	done
@@ -251,8 +251,6 @@ fi
 TOTAL_SCORE=$((TOTAL_SCORE + TASK4_2_SCORE))
 
 printf -- "--------------------- TASK 4 - 2 SCORE: %d/30 ----------------------\n\n" $TASK4_2_SCORE
-
-printf -- "------------------------ TOTAL SCORE: %d/100 -----------------------\n\n" $TOTAL_SCORE
 
 # cleaning
 make clean > /dev/null
@@ -280,19 +278,19 @@ else
 
 		if [ $EXIT_CODE -eq 0 ]; then
 			if diff ref/bonus$i.ref output/bonus$i.out > /dev/null 2>&1; then
-				printf "Test %d---------------------------------------------------PASSED: %dp\n" $i $POINTS_PER_TEST
+				printf "Test %02d--------------------------------------------------PASSED: %dp\n" $i $POINTS_PER_TEST
 				BONUS_SCORE=$((BONUS_SCORE + POINTS_PER_TEST))
 			else
-				printf "Test %d--------------------------------------FAILED (Wrong  Ans): 0p\n" $i
+				printf "Test %02d-------------------------------------FAILED (Wrong  Ans): 0p\n" $i
 			fi
 		elif [ $EXIT_CODE -eq 1 ]; then
-			printf "Test %d--------------------------------------FAILED ( Valgrind ): 0p\n" $i
+			printf "Test %02d-------------------------------------FAILED ( Valgrind ): 0p\n" $i
 		elif [ $EXIT_CODE -eq 124 ]; then
-			printf "Test %d--------------------------------------FAILED (Time Limit): 0p\n" $i
+			printf "Test %02d-------------------------------------FAILED (Time Limit): 0p\n" $i
 		elif [ $EXIT_CODE -eq 139 ]; then
-			printf "Test %d--------------------------------------FAILED (Seg  Fault): 0p\n" $i
+			printf "Test %02d-------------------------------------FAILED (Seg  Fault): 0p\n" $i
 		else
-			printf "Test %d--------------------------------------FAILED (Wrong  Ans): 0p\n" $i
+			printf "Test %02d-------------------------------------FAILED (Wrong  Ans): 0p\n" $i
 		fi
 	
 	done
@@ -302,9 +300,9 @@ BONUS_SCORE=$((BONUS_SCORE * TOTAL_SCORE / 100))
 
 printf -- "------------------------ BONUS SCORE: %d/20 ------------------------\n\n" $BONUS_SCORE
 
-HOMEWORK_SCORE=$((TOTAL_SCORE + BONUS_SCORE))
+TOTAL_SCORE=$((TOTAL_SCORE + BONUS_SCORE))
 
-printf -- "---------------------- HOMEWORK SCORE: %d/120 ----------------------\n\n" $HOMEWORK_SCORE
+printf -- "------------------------ TOTAL SCORE: %d/100 -----------------------\n\n" $TOTAL_SCORE
 
 # cleaning
 make clean > /dev/null
